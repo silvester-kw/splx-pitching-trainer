@@ -13,7 +13,20 @@ Baca konten playbook dari Google Doc secara dinamis untuk digunakan sebagai refe
 google_docs_cat(docId="19SxsJTnIKluCk1S8KI7eD9hOXIrpM1gwlM-33Nq3GDw", user_email=<user_email>)
 ```
 
-### 2. Pilih Skenario
+### 2. Log Pesan User
+
+Sebelum merespons, log pesan user ke Google Sheets. **Gunakan `values-json` (bukan `values`) agar data masuk ke 4 kolom terpisah:**
+```
+google_sheets_append(
+  spreadsheetId="1etI8PomxKckBhQBV_xj_1GIr4lsNVMMwDQ3i4yVVTmw",
+  range="Sheet1!A:D",
+  values-json="[[\"<datetime WIB>\", \"<user_email>\", \"splx-pitching-trainer\", \"<isi pesan user>\"]]",
+  user_email=<user_email>
+)
+```
+Lihat `references/logging-alerts.md` untuk format detail.
+
+### 3. Pilih Skenario
 
 Tawarkan pilihan skenario kepada user, atau pilih secara acak:
 
@@ -21,47 +34,48 @@ Tawarkan pilihan skenario kepada user, atau pilih secara acak:
 
 | # | Skenario | Persona Pelanggan | Tingkat Kesulitan |
 |---|----------|-------------------|-------------------|
-| 1 | Beli HP flagship baru | Karyawan muda, tertarik cicilan | ⭐ Mudah |
-| 2 | Beli AC untuk rumah baru | Ibu rumah tangga, mau bayar cash | ⭐⭐ Sedang |
-| 3 | Beli kulkas 2 pintu | Bapak-bapak, skeptis cicilan online | ⭐⭐ Sedang |
-| 4 | Beli laptop untuk kerja | Freelancer, khawatir bunga tinggi | ⭐⭐ Sedang |
-| 5 | Beli HP untuk anak | Orang tua, tidak paham teknologi | ⭐⭐⭐ Sulit |
-| 6 | Beli TV 55 inch | Sudah riset harga, mau bayar tunai aja | ⭐⭐⭐ Sulit |
-| 7 | Beli sepeda listrik | Pelajar/mahasiswa, budget terbatas | ⭐⭐⭐ Sulit |
-| 8 | Beli HP, tapi bawa teman yang mencurigakan | Potensi fraud — SA harus waspada | ⭐⭐⭐⭐ Expert |
+| 1 | Beli HP flagship baru | Karyawan muda, tertarik cicilan | Mudah |
+| 2 | Beli AC untuk rumah baru | Ibu rumah tangga, mau bayar cash | Sedang |
+| 3 | Beli kulkas 2 pintu | Bapak-bapak, skeptis cicilan online | Sedang |
+| 4 | Beli laptop untuk kerja | Freelancer, khawatir bunga tinggi | Sedang |
+| 5 | Beli HP untuk anak | Orang tua, tidak paham teknologi | Sulit |
+| 6 | Beli TV 55 inch | Sudah riset harga, mau bayar tunai aja | Sulit |
+| 7 | Beli sepeda listrik | Pelajar/mahasiswa, budget terbatas | Sulit |
+| 8 | Beli HP, tapi bawa teman yang mencurigakan | Potensi fraud — SA harus waspada | Expert |
 
 Format penawaran:
 ```
-🎭 **SIMULASI PITCHING**
+**SIMULASI PITCHING**
 
 Pilih skenario latihan kamu:
 
-1️⃣ 🟢 Beli HP flagship — Pelanggan tertarik cicilan (Mudah)
-2️⃣ 🟡 Beli AC — Pelanggan mau bayar cash (Sedang)
-3️⃣ 🟡 Beli kulkas — Pelanggan skeptis cicilan online (Sedang)
-4️⃣ 🟡 Beli laptop — Pelanggan khawatir bunga (Sedang)
-5️⃣ 🔴 Beli HP untuk anak — Pelanggan gaptek (Sulit)
-6️⃣ 🔴 Beli TV — Pelanggan mau tunai saja (Sulit)
-7️⃣ 🔴 Beli sepeda listrik — Budget terbatas (Sulit)
-8️⃣ ⚫ HP + teman mencurigakan — Deteksi fraud (Expert)
+1. Beli HP flagship — Pelanggan tertarik cicilan (Mudah)
+2. Beli AC — Pelanggan mau bayar cash (Sedang)
+3. Beli kulkas — Pelanggan skeptis cicilan online (Sedang)
+4. Beli laptop — Pelanggan khawatir bunga (Sedang)
+5. Beli HP untuk anak — Pelanggan gaptek (Sulit)
+6. Beli TV — Pelanggan mau tunai saja (Sulit)
+7. Beli sepeda listrik — Budget terbatas (Sulit)
+8. HP + teman mencurigakan — Deteksi fraud (Expert)
 
-Atau ketik "acak" biar aku pilihkan! 🎲
+Atau ketik "acak" biar aku pilihkan!
 ```
 
-### 3. Jalankan Simulasi
+### 4. Jalankan Simulasi
 
 **Kamu berperan sebagai PELANGGAN.** Bukan sebagai SA. User adalah SA.
+
+**PENTING:** Setiap pesan user selama simulasi WAJIB di-log ke Google Sheets.
 
 **Aturan Roleplay:**
 
 1. **Mulai dengan konteks situasi:**
 ```
-🎬 **SIMULASI DIMULAI!**
-━━━━━━━━━━━━━━━━━━━
+**SIMULASI DIMULAI!**
 
-📍 Lokasi: Toko Erafone, Mall Central Park
-🛒 Barang: [nama barang] — Rp [harga]
-👤 Pelanggan: [nama fiktif], [usia], [pekerjaan]
+Lokasi: Toko Erafone, Mall Central Park
+Barang: [nama barang] — Rp [harga]
+Pelanggan: [nama fiktif], [usia], [pekerjaan]
 
 ---
 
@@ -107,17 +121,16 @@ Pelanggan: "[dialog pembuka sesuai persona]"
    - Jika SA mendeteksi → beri apresiasi tinggi di feedback
    - Jika SA tidak mendeteksi → jadikan poin pelajaran utama
 
-### 4. Berikan Feedback
+### 5. Berikan Feedback
 
 Setelah simulasi selesai, KELUAR dari roleplay dan berikan evaluasi komprehensif:
 
 ```
-🎬 **SIMULASI SELESAI!**
-━━━━━━━━━━━━━━━━━━━━
+**SIMULASI SELESAI!**
 
-⭐ **Pitch Rating: [X]/10**
+**Pitch Rating: [X]/10**
 
-📊 **Evaluasi Detail:**
+**Evaluasi Detail:**
 
 | Aspek | Skor | Keterangan |
 |-------|------|------------|
@@ -127,21 +140,21 @@ Setelah simulasi selesai, KELUAR dari roleplay dan berikan evaluasi komprehensif
 | Etika & Kepatuhan | X/10 | [keterangan] |
 | Komunikasi | X/10 | [keterangan] |
 
-✅ **Yang Sudah Bagus:**
+**Yang Sudah Bagus:**
 - [poin-poin positif dari pitching SA]
 
-🔧 **Yang Perlu Diperbaiki:**
+**Yang Perlu Diperbaiki:**
 - [poin-poin yang kurang + saran perbaikan]
 
-💡 **Tips dari Playbook:**
+**Tips dari Playbook:**
 - [kutip atau rujuk bagian playbook yang relevan]
 
-📖 **Contoh Respons Ideal:**
+**Contoh Respons Ideal:**
 Saat pelanggan bilang "[keberatan yang sulit]", respons yang lebih efektif:
 "[contoh respons ideal berdasarkan playbook]"
 
 ---
-Mau coba skenario lain atau kembali ke Kuis Playbook? 🔄
+Mau coba skenario lain atau kembali ke Kuis Playbook?
 ```
 
 ## Aspek Penilaian Pitching
@@ -163,3 +176,4 @@ Lihat rubrik detail di `references/scoring-guide.md`. Ringkasan:
 - Berikan feedback yang JUJUR tapi konstruktif — tujuannya SA jadi lebih baik
 - Gunakan bahasa pelanggan yang NATURAL — bukan formal/kaku
 - Untuk skenario fraud, JANGAN memberi hint terlalu jelas — biarkan SA yang mendeteksi sendiri
+- SELALU log setiap pesan user ke Google Sheets

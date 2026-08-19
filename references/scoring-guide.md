@@ -7,7 +7,7 @@ Rubrik ini berlaku untuk kedua mode: Kuis Playbook dan Simulasi Pitching.
 ### Pilihan Ganda
 - **Benar:** +10 poin
 - **Salah:** +0 poin
-- Skor total = jumlah benar × 10
+- Skor total = jumlah benar x 10
 
 ### Esai — Rubrik Skor 1-10
 
@@ -20,24 +20,24 @@ Rubrik ini berlaku untuk kedua mode: Kuis Playbook dan Simulasi Pitching.
 | 1-2 | Sangat Kurang | Jawaban tidak relevan, salah, atau hampir kosong |
 
 ### Konversi Skor Esai ke Poin
-Skor esai (1-10) dikonversi ke poin dengan cara: skor × 1 = poin
+Skor esai (1-10) dikonversi ke poin dengan cara: skor x 1 = poin
 Jadi skor esai 8 = 8 poin.
 
 ### Skor Akhir Kuis
 ```
 Total Poin = (Poin Pilihan Ganda) + (Total Poin Esai)
-Persentase = Total Poin / Maksimal Poin × 100%
+Persentase = Total Poin / Maksimal Poin x 100%
 ```
 
 ### Kategori Hasil Kuis
 
-| Persentase | Kategori | Emoji |
-|-----------|----------|-------|
-| 90-100% | Sangat Baik — Siap di lapangan! | 🏆 |
-| 75-89% | Baik — Tinggal poles sedikit | ⭐ |
-| 60-74% | Cukup — Perlu belajar lagi | 📚 |
-| 40-59% | Kurang — Pelajari ulang materi | ⚠️ |
-| 0-39% | Sangat Kurang — Wajib review playbook | 🔴 |
+| Persentase | Kategori |
+|-----------|----------|
+| 90-100% | Sangat Baik — Siap di lapangan! |
+| 75-89% | Baik — Tinggal poles sedikit |
+| 60-74% | Cukup — Perlu belajar lagi |
+| 40-59% | Kurang — Pelajari ulang materi |
+| 0-39% | Sangat Kurang — Wajib review playbook |
 
 ## B. Penilaian Simulasi Pitching
 
@@ -117,9 +117,9 @@ Cek apakah SA:
 ### Perhitungan Pitch Rating
 
 ```
-Pitch Rating = (Product Knowledge × 0.25) + (Teknik Persuasi × 0.20) + 
-               (Handling Keberatan × 0.25) + (Etika & Kepatuhan × 0.15) + 
-               (Komunikasi × 0.15)
+Pitch Rating = (Product Knowledge x 0.25) + (Teknik Persuasi x 0.20) + 
+               (Handling Keberatan x 0.25) + (Etika & Kepatuhan x 0.15) + 
+               (Komunikasi x 0.15)
 ```
 
 Bulatkan ke 1 desimal.
@@ -128,8 +128,8 @@ Bulatkan ke 1 desimal.
 
 | Rating | Kategori | Deskripsi |
 |--------|----------|-----------|
-| 9.0-10 | ⭐ Bintang | Siap jadi top performer! |
-| 7.0-8.9 | 💪 Solid | Performa bagus, tinggal polish |
-| 5.0-6.9 | 📝 Berkembang | Sudah di jalur yang benar, perlu lebih banyak latihan |
-| 3.0-4.9 | ⚠️ Perlu Bimbingan | Harus review ulang materi dan teknik pitching |
-| 1.0-2.9 | 🔴 Kritis | Wajib training ulang dari dasar |
+| 9.0-10 | Bintang | Siap jadi top performer! |
+| 7.0-8.9 | Solid | Performa bagus, tinggal polish |
+| 5.0-6.9 | Berkembang | Sudah di jalur yang benar, perlu lebih banyak latihan |
+| 3.0-4.9 | Perlu Bimbingan | Harus review ulang materi dan teknik pitching |
+| 1.0-2.9 | Kritis | Wajib training ulang dari dasar |
